@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>片持ち梁 モード横並び確認</title>
+<style>
+body { font-family: "Yu Gothic UI","Meiryo",sans-serif; margin:0; background:#f6f7f9; color:#222; }
+header { background:#fff; border-bottom:1px solid #ddd; padding:14px 24px; position:sticky; top:0; z-index:5; }
+h1 { font-size:20px; margin:0 0 6px; } header p { margin:2px 0; font-size:13px; color:#555; }
+main { padding:16px 24px 60px; max-width:1300px; margin:0 auto; }
+h2 { font-size:17px; margin:26px 0 10px; border-left:4px solid #3b6fd8; padding-left:8px; }
+.card { background:#fff; border:1px solid #ddd; border-radius:8px; padding:14px; margin-bottom:18px; }
+.card h3 { margin:0 0 4px; font-size:16px; } .meta { font-size:13px; color:#555; margin-bottom:8px; }
+.hint { font-size:13px; background:#fff8e1; border:1px solid #f0d98a; border-radius:6px; padding:6px 10px; margin-bottom:10px; }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start; }
+.pane { text-align:center; } .label { font-size:13px; font-weight:bold; margin-bottom:4px; }
+.pane img { max-width:100%; max-height:440px; border:1px solid #ccc; border-radius:4px; background:#fff; }
+.judge { margin-top:10px; display:flex; flex-wrap:wrap; gap:14px; align-items:center; font-size:14px; }
+.judge input[type=text] { flex:1; min-width:260px; padding:5px 8px; font-size:14px; }
+.badge { display:inline-block; font-size:12px; padding:1px 8px; border-radius:10px; color:#fff; margin-left:6px; }
+.low { background:#d9534f; } .mid { background:#e0a030; } .high { background:#3c9d5d; }
+.bar { font-size:14px; margin-top:6px; } .bar select { font-weight:bold; }
+select, button { font-size:14px; padding:4px 10px; } textarea { width:100%; height:150px; font-size:13px; }
+</style></head><body>
+<header>
+  <h1>片持ち梁 モード横並び確認（左：実験 ／ 右：数値計算）</h1>
+  <p>向き：実験は 11・22・33 の辺が固定端、1・12・23 の辺が自由端（先端）。数値計算は水色の矢印が並ぶ辺が固定端（メッシュごとに視点が少し違う）。</p>
+  <div class="bar">数値計算のメッシュ：<select id="mesh"><option value="m20">20mm</option><option value="m10">10mm</option><option value="m5">5mm</option><option value="m2_5" selected>2.5mm</option></select>
+   <span style="color:#555;font-size:13px">（ページ内の「確認ペア」の右側がすべて切り替わる）</span></div>
+</header>
+<main>
+<h2>確信度「低」「中」のペア</h2>
+
+<div class="card" data-id="T1" data-name="T1 ねじり1次" data-e="238.14">
+  <h3>T1 ねじり1次<span class="badge low">現在の確信度：低</span></h3>
+  <div class="meta">実験 238.14 Hz（減衰 3.2%） ／ 数値計算 <span class="fhz">228.23</span> Hz（<span class="mname">2.5mm</span>） ／ 差 <span class="err">+4.34</span>%</div>
+  <div class="hint">見るポイント：先端（自由端）の左右の角が互い違いに上下するか。幅方向の真ん中の線はほとんど動かない。</div>
+  <div class="pair">
+    <div class="pane"><div class="label">実験 238.14 Hz</div><img src="gif/exp_238_14Hz.gif" alt="実験 238.14 Hz"></div>
+    <div class="pane"><div class="label">数値計算 <span class="mname">2.5mm</span>（T1 ねじり1次）</div><img class="femimg" src="gif/fem/m2_5_T1.gif" alt="数値計算"></div>
+  </div>
+  <div class="judge">判定：<label><input type="radio" name="j_T1" value="一致"> 一致</label><label><input type="radio" name="j_T1" value="たぶん一致"> たぶん一致</label><label><input type="radio" name="j_T1" value="不一致"> 不一致</label><label><input type="radio" name="j_T1" value="判断できない"> 判断できない</label>
+    <input type="text" id="m_T1" placeholder="メモ（節の位置、乱れている点の番号など）"></div>
+</div>
+<div class="card" data-id="B3" data-name="B3 曲げ3次" data-e="770.01">
+  <h3>B3 曲げ3次<span class="badge low">現在の確信度：低</span></h3>
+  <div class="meta">実験 770.01 Hz（減衰 3.9%） ／ 数値計算 <span class="fhz">806.69</span> Hz（<span class="mname">2.5mm</span>） ／ 差 <span class="err">-4.55</span>%</div>
+  <div class="hint">見るポイント：幅方向は一様に動き（横一列が同じ高さ）、長さ方向に動かない点（節）が2か所あるか。</div>
+  <div class="pair">
+    <div class="pane"><div class="label">実験 770.01 Hz</div><img src="gif/exp_770_01Hz.gif" alt="実験 770.01 Hz"></div>
+    <div class="pane"><div class="label">数値計算 <span class="mname">2.5mm</span>（B3 曲げ3次）</div><img class="femimg" src="gif/fem/m2_5_B3.gif" alt="数値計算"></div>
+  </div>
+  <div class="judge">判定：<label><input type="radio" name="j_B3" value="一致"> 一致</label><label><input type="radio" name="j_B3" value="たぶん一致"> たぶん一致</label><label><input type="radio" name="j_B3" value="不一致"> 不一致</label><label><input type="radio" name="j_B3" value="判断できない"> 判断できない</label>
+    <input type="text" id="m_B3" placeholder="メモ（節の位置、乱れている点の番号など）"></div>
+</div>
+<div class="card" data-id="T3" data-name="T3 ねじり3次" data-e="1348.2">
+  <h3>T3 ねじり3次<span class="badge mid">現在の確信度：中</span></h3>
+  <div class="meta">実験 1348.2 Hz（減衰 1.3%） ／ 数値計算 <span class="fhz">1362.33</span> Hz（<span class="mname">2.5mm</span>） ／ 差 <span class="err">-1.04</span>%</div>
+  <div class="hint">見るポイント：ねじれ（左右の縁が逆向き）＋ 長さ方向にねじれの向きが2回入れ替わるか。</div>
+  <div class="pair">
+    <div class="pane"><div class="label">実験 1348.2 Hz</div><img src="gif/exp_1348_2Hz.gif" alt="実験 1348.2 Hz"></div>
+    <div class="pane"><div class="label">数値計算 <span class="mname">2.5mm</span>（T3 ねじり3次）</div><img class="femimg" src="gif/fem/m2_5_T3.gif" alt="数値計算"></div>
+  </div>
+  <div class="judge">判定：<label><input type="radio" name="j_T3" value="一致"> 一致</label><label><input type="radio" name="j_T3" value="たぶん一致"> たぶん一致</label><label><input type="radio" name="j_T3" value="不一致"> 不一致</label><label><input type="radio" name="j_T3" value="判断できない"> 判断できない</label>
+    <input type="text" id="m_T3" placeholder="メモ（節の位置、乱れている点の番号など）"></div>
+</div>
+<div class="card" data-id="B4" data-name="B4 曲げ4次" data-e="1575">
+  <h3>B4 曲げ4次<span class="badge mid">現在の確信度：中</span></h3>
+  <div class="meta">実験 1575 Hz（減衰 1.6%） ／ 数値計算 <span class="fhz">1570.95</span> Hz（<span class="mname">2.5mm</span>） ／ 差 <span class="err">+0.26</span>%</div>
+  <div class="hint">見るポイント：幅方向は一様、長さ方向に節が3か所あるか（波が細かい）。</div>
+  <div class="pair">
+    <div class="pane"><div class="label">実験 1575 Hz</div><img src="gif/exp_1575Hz.gif" alt="実験 1575 Hz"></div>
+    <div class="pane"><div class="label">数値計算 <span class="mname">2.5mm</span>（B4 曲げ4次）</div><img class="femimg" src="gif/fem/m2_5_B4.gif" alt="数値計算"></div>
+  </div>
+  <div class="judge">判定：<label><input type="radio" name="j_B4" value="一致"> 一致</label><label><input type="radio" name="j_B4" value="たぶん一致"> たぶん一致</label><label><input type="radio" name="j_B4" value="不一致"> 不一致</label><label><input type="radio" name="j_B4" value="判断できない"> 判断できない</label>
+    <input type="text" id="m_B4" placeholder="メモ（節の位置、乱れている点の番号など）"></div>
+</div>
+<div class="card" data-id="PL" data-name="板モード（縁が波打つ）" data-e="1763.9">
+  <h3>板モード（縁が波打つ）<span class="badge mid">現在の確信度：中</span></h3>
+  <div class="meta">実験 1763.9 Hz（減衰 0.26%） ／ 数値計算 <span class="fhz">1806.18</span> Hz（<span class="mname">2.5mm</span>） ／ 差 <span class="err">-2.34</span>%</div>
+  <div class="hint">見るポイント：片側の縁、または両縁が波打ち、幅方向の真ん中はあまり動かないか。</div>
+  <div class="pair">
+    <div class="pane"><div class="label">実験 1763.9 Hz</div><img src="gif/exp_1763_9Hz.gif" alt="実験 1763.9 Hz"></div>
+    <div class="pane"><div class="label">数値計算 <span class="mname">2.5mm</span>（板モード（縁が波打つ））</div><img class="femimg" src="gif/fem/m2_5_PL.gif" alt="数値計算"></div>
+  </div>
+  <div class="judge">判定：<label><input type="radio" name="j_PL" value="一致"> 一致</label><label><input type="radio" name="j_PL" value="たぶん一致"> たぶん一致</label><label><input type="radio" name="j_PL" value="不一致"> 不一致</label><label><input type="radio" name="j_PL" value="判断できない"> 判断できない</label>
+    <input type="text" id="m_PL" placeholder="メモ（節の位置、乱れている点の番号など）"></div>
+</div>
+<h2>参考：確信度「高」のペア（見比べ方の手本）</h2>
+
+<div class="card" data-id="T2" data-name="T2 ねじり2次" data-e="718.46">
+  <h3>T2 ねじり2次<span class="badge high">現在の確信度：高</span></h3>
+  <div class="meta">実験 718.46 Hz（減衰 0.61%） ／ 数値計算 <span class="fhz">730.46</span> Hz（<span class="mname">2.5mm</span>） ／ 差 <span class="err">-1.64</span>%</div>
+  <div class="hint">見るポイント：左右の縁が逆向きに動き、長さ方向にねじれの向きが1回入れ替わる。</div>
+  <div class="pair">
+    <div class="pane"><div class="label">実験 718.46 Hz</div><img src="gif/exp_718_46Hz.gif" alt="実験 718.46 Hz"></div>
+    <div class="pane"><div class="label">数値計算 <span class="mname">2.5mm</span>（T2 ねじり2次）</div><img class="femimg" src="gif/fem/m2_5_T2.gif" alt="数値計算"></div>
+  </div>
+  <div class="judge">判定：<label><input type="radio" name="j_T2" value="一致"> 一致</label><label><input type="radio" name="j_T2" value="たぶん一致"> たぶん一致</label><label><input type="radio" name="j_T2" value="不一致"> 不一致</label><label><input type="radio" name="j_T2" value="判断できない"> 判断できない</label>
+    <input type="text" id="m_T2" placeholder="メモ（節の位置、乱れている点の番号など）"></div>
+</div>
+
+<h2>メッシュによる違いを見る（同じモードを4つのメッシュで並べる）</h2>
+<div class="card">
+  <div style="margin-bottom:10px;font-size:14px">モード：<select id="gmode"><option value="B1">B1 曲げ1次</option><option value="T1">T1 ねじり1次</option><option value="B2">B2 曲げ2次</option><option value="T2">T2 ねじり2次</option><option value="B3" selected>B3 曲げ3次</option><option value="IP1">IP1 面内曲げ1次</option><option value="T3">T3 ねじり3次</option><option value="B4">B4 曲げ4次</option><option value="PL">板モード（縁が波打つ）</option><option value="T4">T4 ねじり4次</option></select></div>
+  <div class="pair"><div class="pane"><div class="label">20mm：<span class="gf" data-mesh="m20">821.85</span> Hz</div>
+  <img class="gimg" data-mesh="m20" src="gif/fem/m20_B3.gif" alt="20mm"></div><div class="pane"><div class="label">10mm：<span class="gf" data-mesh="m10">804.07</span> Hz</div>
+  <img class="gimg" data-mesh="m10" src="gif/fem/m10_B3.gif" alt="10mm"></div><div class="pane"><div class="label">5mm：<span class="gf" data-mesh="m5">806.31</span> Hz</div>
+  <img class="gimg" data-mesh="m5" src="gif/fem/m5_B3.gif" alt="5mm"></div><div class="pane"><div class="label">2.5mm：<span class="gf" data-mesh="m2_5">806.69</span> Hz</div>
+  <img class="gimg" data-mesh="m2_5" src="gif/fem/m2_5_B3.gif" alt="2.5mm"></div></div>
+</div>
+
+<h2>自由に組み合わせて比べる（対応のついていない実験モードの検討用）</h2>
+<div class="card">
+  <div style="margin-bottom:10px;font-size:14px">実験: <select id="freeExp"><option value="82.415">82.415 Hz（減衰69.7%）</option><option value="238.14">238.14 Hz（減衰3.2%）</option><option value="484.9">484.9 Hz（減衰9.9%）</option><option value="718.46">718.46 Hz（減衰0.61%）</option><option value="770.01">770.01 Hz（減衰3.9%）</option><option value="966.85" selected>966.85 Hz（減衰11.5%）</option><option value="1094">1094 Hz（減衰1.6%）</option><option value="1116.9">1116.9 Hz（減衰5.3%）</option><option value="1249.4">1249.4 Hz（減衰4.9%）</option><option value="1348.2">1348.2 Hz（減衰1.3%）</option><option value="1575">1575 Hz（減衰1.6%）</option><option value="1763.9">1763.9 Hz（減衰0.26%）</option><option value="2475">2475 Hz（減衰0%）</option><option value="5287.5">5287.5 Hz（減衰0%）</option></select>
+   数値計算: <select id="freeMode"><option value="B1">B1 曲げ1次</option><option value="T1">T1 ねじり1次</option><option value="B2">B2 曲げ2次</option><option value="T2">T2 ねじり2次</option><option value="B3">B3 曲げ3次</option><option value="IP1" selected>IP1 面内曲げ1次</option><option value="T3">T3 ねじり3次</option><option value="B4">B4 曲げ4次</option><option value="PL">板モード（縁が波打つ）</option><option value="T4">T4 ねじり4次</option></select> <select id="freeMesh"><option value="m20">20mm</option><option value="m10">10mm</option><option value="m5">5mm</option><option value="m2_5" selected>2.5mm</option></select></div>
+  <div class="pair">
+    <div class="pane"><div class="label" id="fel">実験 966.85 Hz</div><img id="fei" src="gif/exp_966_85Hz.gif" alt="実験"></div>
+    <div class="pane"><div class="label" id="ffl">数値計算 2.5mm IP1 1005.20 Hz</div><img id="ffi" src="gif/fem/m2_5_IP1.gif" alt="数値計算"></div>
+  </div>
+</div>
+
+<h2>結果のまとめ</h2>
+<div class="card"><button id="copy">結果をまとめてコピー</button>
+<p style="font-size:13px;color:#555">判定とメモはこのブラウザに自動保存されます。コピーした内容をチャットに貼ってもらえれば、Excelと対応表に反映します。</p>
+<textarea id="out" readonly></textarea></div>
+</main>
+<script>
+// メッシュ別の振動数データ
+const MESH = {"m20": "20mm", "m10": "10mm", "m5": "5mm", "m2_5": "2.5mm"};
+const FREQ = {"m20": {"B1": 46.17, "T1": 228.46, "B2": 289.32, "T2": 733.14, "B3": 821.85, "IP1": 1008.92, "T3": 1376.31, "B4": 1629.1, "PL": 1858.64, "T4": 2238.74}, "m10": {"B1": 46.14, "T1": 227.36, "B2": 287.18, "T2": 726.77, "B3": 804.07, "IP1": 1005.68, "T3": 1352.92, "B4": 1563.81, "PL": 1778.6, "T4": 2162.78}, "m5": {"B1": 46.16, "T1": 228.2, "B2": 287.47, "T2": 730.17, "B3": 806.31, "IP1": 1005.36, "T3": 1361.06, "B4": 1569.71, "PL": 1800.74, "T4": 2182.34}, "m2_5": {"B1": 46.17, "T1": 228.23, "B2": 287.53, "T2": 730.46, "B3": 806.69, "IP1": 1005.2, "T3": 1362.33, "B4": 1570.95, "PL": 1806.18, "T4": 2185.82}};
+const NAME = {"B1": "B1 曲げ1次", "T1": "T1 ねじり1次", "B2": "B2 曲げ2次", "T2": "T2 ねじり2次", "B3": "B3 曲げ3次", "IP1": "IP1 面内曲げ1次", "T3": "T3 ねじり3次", "B4": "B4 曲げ4次", "PL": "板モード（縁が波打つ）", "T4": "T4 ねじり4次"};
+const femgif = (mesh, id) => "gif/fem/" + mesh + "_" + id + ".gif";
+const expgif = h => "gif/exp_" + h.replace(".", "_") + "Hz.gif";
+
+// ① 上部のメッシュ選択：確認ペアの右側の画像・振動数・差を切り替える
+const meshSel = document.getElementById("mesh");
+function applyMesh() {
+  const m = meshSel.value;
+  document.querySelectorAll(".card[data-id]").forEach(c => {
+    const id = c.dataset.id, f = FREQ[m][id], e = parseFloat(c.dataset.e);
+    c.querySelector(".femimg").src = femgif(m, id);
+    c.querySelectorAll(".mname").forEach(s => s.textContent = MESH[m]);
+    c.querySelector(".fhz").textContent = f.toFixed(2);
+    const err = (e - f) / f * 100;
+    c.querySelector(".err").textContent = (err > 0 ? "+" : "") + err.toFixed(2);
+  });
+}
+meshSel.onchange = applyMesh;
+
+// ② メッシュ比較：選んだモードを4メッシュで表示
+document.getElementById("gmode").onchange = ev => {
+  const id = ev.target.value;
+  document.querySelectorAll(".gimg").forEach(i => i.src = femgif(i.dataset.mesh, id));
+  document.querySelectorAll(".gf").forEach(s => s.textContent = FREQ[s.dataset.mesh][id].toFixed(2));
+};
+
+// ③ 自由比較
+const fe = document.getElementById("freeExp"), fm = document.getElementById("freeMode"), fs = document.getElementById("freeMesh");
+fe.onchange = () => { document.getElementById("fei").src = expgif(fe.value); document.getElementById("fel").textContent = "実験 " + fe.value + " Hz"; };
+const updFem = () => {
+  document.getElementById("ffi").src = femgif(fs.value, fm.value);
+  document.getElementById("ffl").textContent = "数値計算 " + MESH[fs.value] + " " + fm.value + " " + FREQ[fs.value][fm.value].toFixed(2) + " Hz";
+};
+fm.onchange = updFem; fs.onchange = updFem;
+
+// ④ 判定・メモの保存（ブラウザの localStorage）
+const store = JSON.parse(localStorage.getItem("modeCheck") || "{}");
+const save = () => localStorage.setItem("modeCheck", JSON.stringify(store));
+document.querySelectorAll(".card[data-id]").forEach(card => {
+  const id = card.dataset.id, s = store[id] || {};
+  card.querySelectorAll('input[type=radio]').forEach(r => {
+    if (r.value === s.j) r.checked = true;
+    r.addEventListener("change", () => { store[id] = {...(store[id]||{}), j: r.value}; save(); });
+  });
+  const m = card.querySelector('input[type=text]'); m.value = s.m || "";
+  m.addEventListener("input", () => { store[id] = {...(store[id]||{}), m: m.value}; save(); });
+});
+
+// ⑤ 結果をテキストにまとめる（どのメッシュで見たかも書く）
+document.getElementById("copy").onclick = () => {
+  const m = meshSel.value;
+  const lines = [...document.querySelectorAll(".card[data-id]")].map(c => {
+    const s = store[c.dataset.id] || {};
+    return c.dataset.name + "：実験" + c.dataset.e + "Hz ↔ FEM(" + MESH[m] + ")" + FREQ[m][c.dataset.id].toFixed(2) + "Hz → " + (s.j || "未判定") + (s.m ? "（" + s.m + "）" : "");
+  });
+  const o = document.getElementById("out"); o.value = lines.join("\n"); o.select();
+  if (navigator.clipboard) navigator.clipboard.writeText(o.value);
+};
+</script></body></html>
